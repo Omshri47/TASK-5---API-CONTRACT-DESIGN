@@ -1,0 +1,119 @@
+{
+    "info": {
+        "name": "Interview System API",
+        "description": "Postman collection for Interview System API Contract",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Start Interview",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"candidate_id\": \"candidate_123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/interview/start",
+                    "host": ["{{base_url}}"],
+                    "path": ["interview", "start"]
+                }
+            }
+        },
+        {
+            "name": "2. Submit Answer",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"session_id\": \"{{session_id}}\",\n    \"answer\": {\n        \"question_id\": \"q1\",\n        \"answer_text\": \"HTTP/1.1 uses text headers, HTTP/2 uses binary framing...\",\n        \"time_spent_seconds\": 180,\n        \"confidence_score\": 0.8\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/interview/answer",
+                    "host": ["{{base_url}}"],
+                    "path": ["interview", "answer"]
+                }
+            }
+        },
+        {
+            "name": "3. Get Next Question",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"session_id\": \"{{session_id}}\",\n    \"answer\": {\n        \"question_id\": \"q1\",\n        \"answer_text\": \"Sample answer\",\n        \"time_spent_seconds\": 120\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/interview/next",
+                    "host": ["{{base_url}}"],
+                    "path": ["interview", "next"]
+                }
+            }
+        },
+        {
+            "name": "4. End Interview",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"session_id\": \"{{session_id}}\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/interview/end",
+                    "host": ["{{base_url}}"],
+                    "path": ["interview", "end"]
+                }
+            }
+        },
+        {
+            "name": "❌ Invalid Session",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"session_id\": \"invalid_session_123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/interview/answer",
+                    "host": ["{{base_url}}"],
+                    "path": ["interview", "answer"]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000"
+        },
+        {
+            "key": "session_id",
+            "value": ""
+        }
+    ]
+}
